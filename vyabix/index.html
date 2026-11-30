@@ -336,6 +336,7 @@ footer h4{color:#fff;font:600 14px var(--f-head);margin:0 0 12px}
 footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 footer a{text-decoration:none}
 footer a:hover{color:#fff}
+.foot-base .disclaimer{color:#ff5a5f;font-weight:600}
 .foot-base{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:13px}
 @media (max-width:820px){footer .in{grid-template-columns:1fr 1fr}}
 
@@ -501,7 +502,35 @@ h3{letter-spacing:-.02em}
 .bl-foot{font-size:13.5px;color:var(--fg)}
 .bl-foot b{color:var(--ok)}
 @media (max-width:860px){.baseline{grid-template-columns:1fr;padding:20px}.bl-grid{grid-template-columns:1fr 1fr}}
-body{margin:0}img{max-width:100%}\n</style>
+
+/* v3: what it is (your part vs ours) and 3-phase how it works */
+.roles{display:grid;grid-template-columns:1fr 1.2fr;gap:18px}
+.role{border:1px solid var(--line);border-radius:var(--r);padding:28px;display:grid;gap:16px;align-content:start;background:#fff}
+.role .tag{font:600 12px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--plum)}
+.role h3{font-size:22px}
+.role.us{background:var(--plum);border-color:var(--plum);color:#fff}
+.role.us .tag{color:var(--mango)}
+.role.us .checks li::before{background-color:rgba(255,255,255,.18)}
+.not-note{margin:22px auto 0;max-width:720px;text-align:center;color:var(--muted);font-size:15px;background:var(--plum-50);border-radius:14px;padding:14px 18px}
+.not-note b{color:var(--plum-ink)}
+.phases{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}
+.phase{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px;display:grid;gap:18px}
+.phase-h{display:grid;gap:6px}
+.phase-h small{font:600 12px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--plum)}
+.phase-h h3{font-size:22px}
+.phase-h span{color:var(--muted);font-size:14px}
+.phase.mid{border-color:var(--plum);box-shadow:0 20px 40px rgba(106,44,145,.12)}
+.phase ol{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:p}
+.phase li{display:grid;grid-template-columns:30px 1fr;gap:12px;counter-increment:p}
+.phase li::before{content:counter(p);width:30px;height:30px;border-radius:9px;background:var(--plum-50);color:var(--plum);display:grid;place-items:center;font:700 14px var(--f-head)}
+.phase.mid li::before{background:var(--plum);color:#fff}
+.phase li b{display:block;font-size:15.5px;line-height:1.35}
+.phase li span{display:block;color:var(--muted);font-size:14.5px;line-height:1.5;margin-top:2px}
+.phase li i{font-style:normal;font-size:12px;font-weight:600;color:var(--plum);display:block}
+@media (max-width:960px){.phases{grid-template-columns:1fr}}
+@media (max-width:860px){.roles{grid-template-columns:1fr}}
+body{margin:0}img{max-width:100%}
+</style>
 </head>
 <body>
 
@@ -525,7 +554,7 @@ body{margin:0}img{max-width:100%}\n</style>
 <nav class="nav" id="nav" aria-label="Main">
   <div class="in">
     <a class="logo" href="#top" aria-label="Vyabix home"><svg class="mark"><use class="m-inv" href="#mark-inv"/><use class="m-std" href="#mark"/></svg><span class="wm">vyab<span class="si">ı<svg viewBox="0 0 24 24"><use href="#spark"/></svg></span>x</span></a>
-    <div class="links"><a href="#how">How it works</a><a href="#everywhere">Platforms</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+    <div class="links"><a href="#what">What it does</a><a href="#how">How it works</a><a href="#everywhere">Platforms</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
     <a class="btn btn-wa wa-link" href="#" target="_blank" rel="noopener"><svg><use href="#wa"/></svg><span>Start <span class="long">on WhatsApp</span></span></a>
   </div>
 </nav>
@@ -534,7 +563,7 @@ body{margin:0}img{max-width:100%}\n</style>
   <div class="in">
     <div class="hero-copy">
             <h1>Consistent promotion. <em>A fraction of the effort.</em></h1>
-      <p class="lead">A daily post idea, a professional post on 5 platforms, and every enquiry on your WhatsApp. You just approve.</p>
+      <p class="lead">Vyabix is your marketing assistant on WhatsApp. It suggests a post idea every morning, turns your photo into a professional post on 5 platforms once you approve, and sends every enquiry to your WhatsApp.</p>
       <div class="cta-row">
         <a class="btn btn-wa wa-link" href="#" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Start on WhatsApp</a>
         <a class="btn btn-ghost" href="#how">See how it works</a>
@@ -570,21 +599,100 @@ body{margin:0}img{max-width:100%}\n</style>
 
 <div class="plat-strip"><div class="in"><span>One photo, posted to</span><strong><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/></svg>Google My Business</strong><strong><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>Instagram</strong><strong><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>Facebook</strong><strong><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</strong><strong><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>X</strong></div></div>
 
+<section id="what">
+  <div class="in">
+    <div class="sec-head center">
+      <span class="kicker">What is Vyabix</span>
+      <h2>A marketing assistant that lives in your WhatsApp</h2>
+      <p class="lead">Think of a helpful shop assistant for your online pages. Each morning they tell you what to show today. You hand them a photo, and they put it up in every window on the street: Google, Instagram, Facebook, LinkedIn and X. You decide what goes up. They do the rest.</p>
+    </div>
+    <div class="roles">
+      <div class="role">
+        <span class="tag">Your part · about 2 minutes a day</span>
+        <h3>You run your business</h3>
+        <ul class="checks">
+          <li>Read today's idea on WhatsApp</li>
+          <li>Take a photo or short video while you work</li>
+          <li>Check the preview and tap Approve</li>
+          <li>Talk to the customers who message you</li>
+        </ul>
+      </div>
+      <div class="role us">
+        <span class="tag">Vyabix's part · every day</span>
+        <h3>We keep you visible</h3>
+        <ul class="checks">
+          <li>Plan a post idea for your business, the season and festivals</li>
+          <li>Write the caption, hashtags and Google update</li>
+          <li>Format and publish it on 5 platforms at the best time</li>
+          <li>Reply to comments and send every enquiry to your WhatsApp</li>
+          <li>Track your growth and wins in a monthly report</li>
+          <li>Build you a free one-page website if you don't have one</li>
+        </ul>
+      </div>
+    </div>
+    <p class="not-note"><b>Vyabix is not a chatbot that talks to your customers.</b> Enquiries come straight to you, so every customer conversation stays yours.</p>
+  </div>
+</section>
 
 <section class="how" id="how">
   <div class="in">
     <div class="sec-head center">
       <span class="kicker">How it works</span>
       <h2>Your whole marketing routine, in one WhatsApp chat</h2>
-      <p class="lead">Install the app once to connect your pages. After that, it all happens in WhatsApp.</p>
+      <p class="lead">Install the app once to connect your pages. After that, it all happens in WhatsApp. Here's exactly what to expect.</p>
     </div>
-    <div class="steps">
-      <div class="step"><span class="n">0</span><span class="time">At sign-up</span><h3>We record your starting point</h3><p>Your current visits, reviews and enquiries, so every report shows real growth.</p></div>
-      <div class="step"><span class="n">1</span><span class="time">7:30 AM</span><h3>Get an idea, send a photo</h3><p>One simple task a day. Snap it on your phone and send it.</p></div>
-      <div class="step"><span class="n">2</span><span class="time">One tap</span><h3>Approve the post</h3><p>We prepare the caption and preview. Nothing goes live without you.</p></div>
-      <div class="step"><span class="n">3</span><span class="time">All day</span><h3>Enquiries come to you</h3><p>Comments get replies. DMs and Google messages arrive on your WhatsApp.</p></div>
+    <div class="phases">
+      <div class="phase">
+        <div class="phase-h"><small>Day 1</small><h3>Set up once</h3><span>About 10 minutes</span></div>
+        <ol>
+          <li><div><b>Say hi on WhatsApp</b><span>Pick your business type and get a short video on how Vyabix works for businesses like yours.</span></div></li>
+          <li><div><b>Install the app and connect your pages</b><span>Google My Business, Instagram, Facebook, LinkedIn and X. Done once.</span></div></li>
+          <li><div><b>We record your starting point</b><span>Your current profile visits, reviews, followers and enquiries, so every report shows real growth.</span></div></li>
+          <li><div><b>No website? We start building one</b><span>A free one-page site with your photos, timings, map and WhatsApp button.</span></div></li>
+        </ol>
+      </div>
+      <div class="phase mid">
+        <div class="phase-h"><small>Every day</small><h3>Post, approve, get enquiries</h3><span>About 2 minutes of your time</span></div>
+        <ol>
+          <li><div><i>7:30 AM</i><b>Today's idea arrives</b><span>One simple task, like "Film your best-selling cake" or "Show the way to your shop."</span></div></li>
+          <li><div><i>1 minute</i><b>Snap it and send it</b><span>A photo or short video from your phone, sent in the same chat.</span></div></li>
+          <li><div><i>One tap</i><b>Check the preview and approve</b><span>We write the caption and show you the post. Edit, skip or approve. Nothing goes live without you.</span></div></li>
+          <li><div><i>Best time</i><b>Live on 5 platforms</b><span>Sized and worded right for each one, posted when your customers are online.</span></div></li>
+          <li><div><i>All day</i><b>Enquiries come to your WhatsApp</b><span>Comments get polite replies. DMs and Google messages are forwarded with the customer's name and question.</span></div></li>
+        </ol>
+      </div>
+      <div class="phase">
+        <div class="phase-h"><small>Every month</small><h3>See what's working</h3><span>On the 1st, in WhatsApp</span></div>
+        <ol>
+          <li><div><b>Your monthly report</b><span>Profile visits, reviews, enquiries, likes and Google calls, compared with your starting point.</span></div></li>
+          <li><div><b>Your wins, recorded</b><span>When a post brings an order or booking, just tell us in the chat. We keep count.</span></div></li>
+          <li><div><b>Smarter ideas next month</b><span>We suggest more of what brought you wins, and less of what didn't.</span></div></li>
+        </ol>
+      </div>
     </div>
   </div>
+</section>
+
+<section id="ideas" style="padding-inline:0">
+  <div class="in">
+    <div class="sec-head">
+      <span class="kicker">Daily ideas</span>
+      <h2>What will Vyabix ask me to post?</h2>
+      <p class="lead">Simple things you can do in a minute, picked for your business, the season and what brought you enquiries last week. Here's a week for a bakery.</p>
+    </div>
+  </div>
+  <div class="ideas-wrap" tabindex="0" aria-label="Sample daily ideas, scroll sideways">
+    <div class="ideas">
+      <div class="idea today"><span class="day">Today · Mon</span><h3>Film your fresh chocolate truffle cake</h3><span class="fmt">20-sec video</span></div>
+      <div class="idea"><span class="day">Tue</span><h3>Show customers the way to your shop from the main road</h3><span class="fmt">Location video</span></div>
+      <div class="idea"><span class="day">Wed</span><h3>Photos of your 3 best-selling biscuits</h3><span class="fmt">Photo set</span></div>
+      <div class="idea"><span class="day">Thu</span><h3>Record a 30-second customer review at the counter</h3><span class="fmt">Testimonial</span></div>
+      <div class="idea"><span class="day">Fri</span><h3>Take a quick tour of your kitchen</h3><span class="fmt">Store tour</span></div>
+      <div class="idea"><span class="day">Sat</span><h3>Tell us about your most loyal customer</h3><span class="fmt">Story post</span></div>
+      <div class="idea"><span class="day">Sun</span><h3>Behind the scenes of a birthday order</h3><span class="fmt">Reel</span></div>
+    </div>
+  </div>
+  <p class="hint">Scroll sideways to see the week</p>
 </section>
 
 <section class="everywhere" id="everywhere">
@@ -667,14 +775,17 @@ body{margin:0}img{max-width:100%}\n</style>
     <div class="sec-head center">
       <span class="kicker">Why Vyabix</span>
       <h2>Cheaper than a digital marketer. Simpler than an app.</h2>
-          </div>
+      <p class="lead">Agencies need your time for shoots, meetings and approvals, and cost more than most local businesses can afford. Most apps hand you a dashboard and leave the work to you. Vyabix fits into the 2 minutes you already spend on WhatsApp.</p>
+    </div>
     <div class="cmp-wrap" tabindex="0" aria-label="Comparison table">
       <table class="cmp">
         <thead><tr><th scope="col"><span class="sr">Question</span></th><th scope="col">Digital marketer / agency</th><th scope="col">Marketing apps</th><th scope="col" class="us">Vyabix</th></tr></thead>
         <tbody>
           <tr><th scope="row">Who takes the photos?</th><td class="bad">They visit for a shoot. You block half a day.</td><td class="bad">You do, then upload and edit them yourself.</td><td class="us good">You snap it in 1 minute while you work.</td></tr>
+          <tr><th scope="row">Scheduling</th><td class="bad">Calls and meetings to match both calendars.</td><td class="bad">You plan the calendar yourself.</td><td class="us good">A ready idea arrives every morning.</td></tr>
           <tr><th scope="row">Edits and approvals</th><td class="bad">2 to 5 days of back-and-forth per post.</td><td class="bad">Learn the editor, write captions yourself.</td><td class="us good">Preview in minutes. Approve with one tap.</td></tr>
           <tr><th scope="row">Consistency</th><td class="bad">Slips when either side is busy.</td><td class="bad">Stops when you get busy.</td><td class="us good">One post a day, every day.</td></tr>
+          <tr><th scope="row">Enquiries</th><td class="bad">Left in 5 different inboxes.</td><td class="bad">Inside the app's dashboard.</td><td class="us good">Forwarded straight to your WhatsApp.</td></tr>
           <tr class="cost"><th scope="row">Monthly cost</th><td class="bad"><b>₹15,000 to ₹40,000</b></td><td class="bad"><b>₹3,000 to ₹5,000</b> plus your time</td><td class="us good"><b>₹999</b> · first month free</td></tr>
         </tbody>
       </table>
@@ -683,7 +794,7 @@ body{margin:0}img{max-width:100%}\n</style>
 </section>
 
 
-<section>
+<section style="background:var(--soft)">
   <div class="in split">
     <div class="txt">
       <span class="kicker">Monthly report</span>
@@ -714,6 +825,27 @@ body{margin:0}img{max-width:100%}\n</style>
   </div>
 </section>
 
+
+<section id="website">
+  <div class="in split">
+    <div class="site-mock" aria-label="Sample free website">
+      <div class="bar"><i></i><i></i><i></i><span>sweetcrumbs.vyabix.site</span></div>
+      <div class="sm-hero"><strong>Sweet Crumbs Bakery</strong><small>Fresh cakes &amp; cookies · RS Puram, Coimbatore · Open 9 AM to 10 PM</small></div>
+      <div class="sm-row"><div role="img" aria-label="Chocolate truffle cake"><span>Truffle cake</span></div><div role="img" aria-label="Fudge brownies"><span>Brownies</span></div><div role="img" aria-label="Strawberry iced cake"><span>Iced cake</span></div></div>
+      <div class="sm-cta"><span>Order on WhatsApp</span><span>Directions</span><span>Call</span></div>
+    </div>
+    <div class="txt">
+      <span class="kicker">Free with every plan</span>
+      <h2>No website? We'll build you one.</h2>
+      <p class="lead">A fast, mobile-friendly one-page site with your best photos, timings, location and a WhatsApp order button. It updates itself with your latest posts.</p>
+      <ul class="checks">
+        <li>Ready in 48 hours, no design work from you</li>
+        <li>Linked to your Google My Business profile</li>
+        <li>Your latest Instagram posts shown automatically</li>
+      </ul>
+    </div>
+  </div>
+</section>
 
 <section class="pricing" id="pricing">
   <div class="in">
@@ -774,8 +906,11 @@ body{margin:0}img{max-width:100%}\n</style>
       <h2>Good to know</h2>
     </div>
     <div class="faq">
-      <details open><summary>Do I need to install an app?</summary><p>Yes, once. You install the Vyabix app to set up your business and connect your Google, Instagram, Facebook, LinkedIn and X pages. After that, daily work runs in WhatsApp. Advanced users also get a full dashboard.</p></details>
+      <details open><summary>What happens when I tap "Start on WhatsApp"?</summary><p>You pick your type of business and WhatsApp opens a chat with Vyabix. We send a short video showing how it works for businesses like yours, then help you install the app and connect your pages. Your first month is free.</p></details>
+      <details><summary>Do I need to install an app?</summary><p>Yes, once. You install the Vyabix app to set up your business and connect your Google, Instagram, Facebook, LinkedIn and X pages. After that, daily work runs in WhatsApp. Advanced users also get a full dashboard.</p></details>
       <details><summary>Will anything be posted without my permission?</summary><p>Never. Every post is sent to you as a preview first. It goes live only after you tap Approve. You can also edit the caption or skip the idea.</p></details>
+      <details><summary>Does Vyabix chat with my customers for me?</summary><p>No. Vyabix replies politely to public comments, but private enquiries from Instagram, Facebook and Google are forwarded to your WhatsApp so you can answer them yourself.</p></details>
+      <details><summary>What if I miss a day?</summary><p>Nothing breaks. Skip the idea or do it later, and a fresh one arrives the next morning. Your report shows how consistent you've been.</p></details>
       <details><summary>How do I know Vyabix is working?</summary><p>At sign-up we study your existing profiles and record your starting numbers: profile visits, reviews and rating, posting frequency, followers and enquiries. Every monthly report shows your growth against that baseline.</p></details>
       <details><summary>How soon will I see results?</summary><p>Most businesses see more profile visits in the first 2 weeks and a steady rise in enquiries within 30 to 60 days of posting regularly.</p></details>
     </div>
@@ -788,10 +923,10 @@ body{margin:0}img{max-width:100%}\n</style>
       <a class="logo" href="#top"><svg class="mark"><use href="#mark-inv"/></svg><span class="wm">vyab<span class="si">ı<svg viewBox="0 0 24 24"><use href="#spark"/></svg></span>x</span></a>
       <p>Your marketing team, inside WhatsApp.</p>
     </div>
-    <div><h4>Product</h4><ul><li><a href="#how">How it works</a></li><li><a href="#everywhere">Platforms</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+    <div><h4>Product</h4><ul><li><a href="#what">What it does</a></li><li><a href="#how">How it works</a></li><li><a href="#everywhere">Platforms</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#faq">FAQ</a></li></ul></div>
     <div><h4>For</h4><ul><li>Bakeries &amp; restaurants</li><li>Clinics &amp; salons</li><li>Gyms &amp; studios</li><li>Home services</li></ul></div>
     <div><h4>Company</h4><ul><li><a href="../about.html">About us</a></li><li><a href="../contact.html?topic=Vyabix%20early%20access">Contact</a></li><li><a href="../index.html">Zuman Intelligence</a></li></ul></div>
-    <div class="foot-base"><span>© 2026 Vyabix, a product of <a href="../index.html">Zuman Intelligence</a>.</span><span>Demo website: figures, reviews and customer stories are illustrative.</span></div>
+    <div class="foot-base"><span>© 2026 Vyabix, a product of <a href="../index.html">Zuman Intelligence</a>.</span><span class="disclaimer">Demo website: figures, reviews and customer stories are illustrative.</span></div>
   </div>
 </footer>
 
