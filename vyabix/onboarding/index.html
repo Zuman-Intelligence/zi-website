@@ -84,7 +84,7 @@ label.f{display:block;font-size:13px;font-weight:600;margin:0 0 6px;color:#3a2c4
 .chips3{display:flex;gap:6px;margin-top:16px;flex-wrap:wrap}
 .chips3 span{font-size:12px;background:rgba(255,255,255,.14);padding:5px 10px;border-radius:20px}
 .otp{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:12px}
-.otp input{all:unset;box-sizing:border-box;height:54px;border:1.5px solid #e4d8ec;border-radius:12px;text-align:center;font-size:22px;font-weight:600}
+.otp input{all:unset;box-sizing:border-box;width:100%;min-width:0;height:54px;border:1.5px solid #e4d8ec;border-radius:12px;text-align:center;font-size:22px;font-weight:600}
 .otp input:focus{border-color:#6a2c91}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
 .chips button{all:unset;cursor:pointer;padding:8px 13px;border-radius:20px;border:1.5px solid #e4d8ec;font-size:14px}
@@ -253,11 +253,13 @@ label.f{display:block;font-size:13px;font-weight:600;margin:0 0 6px;color:#3a2c4
           <p>Your real work, posted on Google, Instagram, Facebook, LinkedIn and X. You approve every post on WhatsApp.</p>
           <div class="chips3"><span>7-day free trial</span><span>Setup in 10 minutes</span></div>
         </div>
-        <label class="f" for="ph">Mobile number</label>
-        <div class="in"><span>+91</span><input id="ph" inputmode="numeric" maxlength="10" value="98430 12345"></div>
-        <button class="btn" data-go="otp">Get OTP</button>
-        <div class="or">or</div>
-        <button class="btn ghost" data-go="business" data-google><svg width="20" height="20"><use href="#i-g" fill="#4285f4"/></svg>Continue with Google</button>
+        <label class="f">Get your login code on</label>
+        <div class="tog" id="lchan"><button aria-pressed="true" data-c="wa">WhatsApp</button><button aria-pressed="false" data-c="gm">Business Gmail</button></div>
+        <div id="lwa"><label class="f" for="ph">WhatsApp number</label>
+        <div class="in"><span>+91</span><input id="ph" inputmode="numeric" maxlength="11" value="98430 12345"></div></div>
+        <div id="lgm" hidden><label class="f" for="em">Business Gmail</label>
+        <div class="in"><input id="em" type="email" inputmode="email" value="sweetcrumbs.cbe@gmail.com"></div></div>
+        <button class="btn wa" data-go="otp" id="lgo"><svg width="20" height="20" fill="#fff"><use href="#i-wa"/></svg>Send code on WhatsApp</button>
         <div class="sp"></div>
         <p class="fine">By continuing you agree to the Terms and Privacy Policy.</p>
       </section>
@@ -265,7 +267,7 @@ label.f{display:block;font-size:13px;font-weight:600;margin:0 0 6px;color:#3a2c4
       <!-- 2 OTP -->
       <section class="view" data-s="otp" hidden>
         <h2>Enter the code</h2>
-        <p class="sub">We sent a 6-digit code by SMS to +91 98430 12345. <button class="link" style="display:inline;margin:0" data-go="login">Change</button></p>
+        <p class="sub"><span id="otpto">We sent a 6-digit code on WhatsApp to +91 98430 12345.</span> <button class="link" style="display:inline;margin:0" data-go="login">Change</button></p>
         <div class="otp" id="otp"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"></div>
         <p class="fine" style="text-align:left;margin:0 0 16px">Resend code in <b id="rs">0:24</b></p>
         <button class="btn ghost" id="autofill">Auto-fill demo code</button>
@@ -386,7 +388,7 @@ label.f{display:block;font-size:13px;font-weight:600;margin:0 0 6px;color:#3a2c4
         <div class="bill" id="bill"></div>
         <div class="sp"></div>
         <button class="btn" data-go="billing" style="margin-top:14px">Start 7-day free trial</button>
-        <p class="fine">UPI AutoPay is set up today. Cancel before 10 Dec and pay nothing.</p>
+        <p class="fine">₹2 today sets up UPI AutoPay. Cancel before 10 Dec and pay nothing more.</p>
       </section>
 
 
@@ -416,14 +418,14 @@ label.f{display:block;font-size:13px;font-weight:600;margin:0 0 6px;color:#3a2c4
       <section class="view" data-s="pay" hidden>
         <div class="rzp">
           <div class="rh"><div class="m"><svg><use href="#mark"/></svg><div><b>Vyabix · Zuman Intelligence</b><small>Growth plan subscription</small></div></div>
-            <div class="amt"><div><small>Pay today</small><br><b>₹0</b></div><small id="then">then ₹999 / month from 10 Dec 2026</small></div></div>
+            <div class="amt"><div><small>Pay today</small><br><b>₹2</b></div><small id="then">then ₹999 / month from 10 Dec 2026</small></div></div>
           <div class="rb">
             <div class="sec">AutoPay mandate</div>
             <div class="mand"><div><span>Plan</span><b id="mplan">Growth, monthly</b></div><div><span>Max per charge</span><b id="mmax">₹999</b></div><div><span>First charge</span><b>10 Dec 2026</b></div></div>
             <div class="sec">Pay with</div>
             <div id="pms"></div>
             <div class="sp"></div>
-            <button class="btn" id="paybtn">Approve AutoPay</button>
+            <button class="btn" id="paybtn">Pay ₹2 and approve AutoPay</button>
             <p class="fine">Secured by Razorpay · Prototype screen, no real payment</p>
           </div>
         </div>
@@ -437,7 +439,6 @@ label.f{display:block;font-size:13px;font-weight:600;margin:0 0 6px;color:#3a2c4
         <div class="next">
           <div><b>Tomorrow</b><span>9 AM post idea on WhatsApp</span></div>
           <div><b>This week</b><span>4 posts, each waiting for your OK</span></div>
-          <div><b>9 Dec</b><span>Trial summary on WhatsApp, a day before any charge</span></div>
           <div><b>3 Jan</b><span>First monthly report vs. your starting point</span></div>
         </div>
         <div class="sp"></div>
@@ -456,8 +457,8 @@ label.f{display:block;font-size:13px;font-weight:600;margin:0 0 6px;color:#3a2c4
 <script>
 {
 const S=[
- {id:'login',t:'Login',h:'Login or sign up',n:['Phone OTP is the default: most owners live on their phone number, not email.','Continue with Google is the shortcut, and it pre-links the Google account that owns the Business Profile.','The hero repeats the site promise so ad and site visitors feel continuity.']},
- {id:'otp',t:'OTP',h:'Verify the phone',n:['6-digit SMS code with auto-read on Android.','Resend timer and an easy way to fix a wrong number.','Google sign-ups skip this screen.']},
+ {id:'login',t:'Login',h:'Login or sign up',n:['One login code, two ways to get it: on WhatsApp (default) or by email to the business Gmail.','WhatsApp is the default because most owners live on WhatsApp, and it proves the number Vyabix will message every day.','Business Gmail suits owners whose Google Business Profile sits on that address.','The hero repeats the site promise so ad and site visitors feel continuity.']},
+ {id:'otp',t:'OTP',h:'Enter the code',n:['6-digit code sent on WhatsApp or to the business Gmail, whichever was chosen.','WhatsApp codes use a one-tap autofill button on Android.','Resend timer and an easy way to fix a wrong number or email.']},
  {id:'business',t:'Business details',h:'Business details',n:['Only three questions: name, category, area.','We search Google Maps as they type and confirm the listing, so the owner never types an address.','Category sets the daily ideas (a bakery gets oven videos, a salon gets before and after).']},
  {id:'whatsapp',t:'WhatsApp',h:'Link WhatsApp',n:['Comes early on purpose: WhatsApp is where the product really runs.','The chat preview shows the approve-every-post habit before they connect anything.','Verified by Vyabix sending a ‘Hi’ to the number.']},
  {id:'connect',t:'Connect accounts',h:'Connect accounts',n:['Google Business Profile and Instagram are required; Facebook, LinkedIn and X are optional.','Each Connect opens that platform’s own sign-in and permission screen (simulated here).','Reassurance line: nothing posts without approval.']},
@@ -465,10 +466,10 @@ const S=[
  {id:'study',t:'Studying',h:'Studying your business',n:['Real work happens here: reading profiles, reviews, posts and the website, and finding nearby competitors.','Visible steps make the wait feel useful, like watching a mechanic list what they checked.','If they leave, the result arrives on WhatsApp.']},
  {id:'report',t:'First report',h:'Baseline report',n:['The “before” photo of the business, stamped with today’s date.','The comparison with nearby bakeries creates the reason to start.','Three concrete first fixes show what the money buys, just before the price.']},
  {id:'drafts',t:'First posts',h:'First week, drafted',n:['Borrowed from the competitor: show real output before asking for money.','Drafts use the owner’s own existing photos, not AI images, which keeps our “real work” promise.','Each card names the platforms and the day it would go out.']},
- {id:'plan',t:'Plan',h:'Plan and billing',n:['One plan, monthly ₹999 or yearly ₹9,999, with a 7-day free trial.','Bill shows ₹0 today and the exact first charge date (10 Dec).','Placed after the report and drafts, when the owner has seen value.']},
+ {id:'plan',t:'Plan',h:'Plan and billing',n:['One plan, monthly ₹999 or yearly ₹9,999, with a 7-day free trial.','Bill shows ₹2 today to set up AutoPay, and the exact first charge date (10 Dec).','Placed after the report and drafts, when the owner has seen value.']},
  {id:'billing',t:'Billing',h:'Billing details',n:['Needed for GST invoices; GSTIN is optional (the competitor asks the same).','Prefilled from the business profile, so it is mostly a check, not a form.','Terms and AutoPay consent checkbox before payment.']},
- {id:'pay',t:'Razorpay',h:'Razorpay checkout',n:['Razorpay Subscriptions with a UPI AutoPay mandate (cards and e-mandate also supported).','₹0 today; first charge after the 7-day trial; the mandate caps each charge at the plan price.','In the real app this is Razorpay’s own checkout sheet; here it is a stand-in.']},
- {id:'done',t:'All set',h:'Success, continue on WhatsApp',n:['Sets expectations for the first week, including a reminder the day before the trial ends.','Main button opens WhatsApp, matching the website CTA.','Dashboard is a quiet secondary link for advanced users.']}
+ {id:'pay',t:'Razorpay',h:'Razorpay checkout',n:['Razorpay Subscriptions with a UPI AutoPay mandate (cards and e-mandate also supported).','₹2 collected today to set up the mandate; first full charge after the 7-day trial; the mandate caps each charge at the plan price.','In the real app this is Razorpay’s own checkout sheet; here it is a stand-in.']},
+ {id:'done',t:'All set',h:'Success, continue on WhatsApp',n:['Sets expectations for the first week; no report or summary is shown before the first payment day.','Main button opens WhatsApp, matching the website CTA.','Dashboard is a quiet secondary link for advanced users.']}
 ];
 const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
 let cur=0,yearly=false,studied=false;
@@ -494,6 +495,12 @@ function go(i){
 $('#back').onclick=()=>go(cur-1);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b||b.disabled)return;e.preventDefault();if(b.dataset.toast)toast(b.dataset.toast);if(b.dataset.google!==undefined)toast('Signed in as owner@sweetcrumbs.in via Google');go(b.dataset.go)});
 document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+/* login channel */
+let chan='wa';
+$('#lchan').onclick=e=>{const b=e.target.closest('button');if(!b)return;chan=b.dataset.c;$$('#lchan button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ $('#lwa').hidden=chan!=='wa';$('#lgm').hidden=chan!=='gm';const g=$('#lgo');g.classList.toggle('wa',chan==='wa');
+ g.innerHTML=chan==='wa'?'<svg width="20" height="20" fill="#fff"><use href="#i-wa"/></svg>Send code on WhatsApp':'<svg width="20" height="20"><use href="#i-g" fill="#fff"/></svg>Send code to Gmail'};
+$('#lgo').addEventListener('click',()=>{$('#otpto').textContent=chan==='wa'?'We sent a 6-digit code on WhatsApp to +91 '+$('#ph').value+'.':'We sent a 6-digit code to '+$('#em').value+'.'});
 /* OTP */
 const oi=$$('#otp input');
 const chkOtp=()=>{$('#otpgo').disabled=!oi.every(x=>/\d/.test(x.value))};
@@ -531,7 +538,7 @@ $('#terms').onchange=e=>$('#bgo').disabled=!e.target.checked;
 /* plan */
 function bill(){
  $('#price').innerHTML=yearly?'₹9,999 <small>/ year</small>':'₹999 <small>/ month</small>';
- $('#bill').innerHTML=yearly?'<div><span>7-day trial</span><span>Free</span></div><div><span>From 10 Dec 2026</span><span>₹9,999 / year</span></div><div><span>Pay today</span><span>₹0</span></div>':'<div><span>7-day trial</span><span>Free</span></div><div><span>From 10 Dec 2026</span><span>₹999 / month</span></div><div><span>Pay today</span><span>₹0</span></div>';
+ $('#bill').innerHTML=yearly?'<div><span>7-day trial</span><span>Free</span></div><div><span>From 10 Dec 2026</span><span>₹9,999 / year</span></div><div><span>Pay today (AutoPay setup)</span><span>₹2</span></div>':'<div><span>7-day trial</span><span>Free</span></div><div><span>From 10 Dec 2026</span><span>₹999 / month</span></div><div><span>Pay today (AutoPay setup)</span><span>₹2</span></div>';
  $('#then').textContent=yearly?'then ₹9,999 / year from 10 Dec 2026':'then ₹999 / month from 10 Dec 2026';
  $('#mplan').textContent=yearly?'Growth, yearly':'Growth, monthly';$('#mmax').textContent=yearly?'₹9,999':'₹999'}
 $('#tog').onclick=e=>{const b=e.target.closest('button');if(!b)return;yearly=b.dataset.p==='y';$$('#tog button').forEach(x=>x.setAttribute('aria-pressed',x===b));bill()};
@@ -540,7 +547,7 @@ bill();
 const PM=[['UPI','UPI AutoPay','Approve in any UPI app'],['CARD','Debit or credit card','Visa, Mastercard, RuPay'],['BANK','Netbanking e-mandate','Takes 1–2 days to activate']];
 $('#pms').innerHTML=PM.map(([a,b,c],i)=>`<button class="pm" aria-pressed="${i===0}"><i>${a}</i><span>${b}<small>${c}</small></span></button>`).join('');
 $('#pms').onclick=e=>{const b=e.target.closest('.pm');if(!b)return;$$('.pm').forEach(x=>x.setAttribute('aria-pressed',x===b))};
-$('#paybtn').onclick=()=>{const b=$('#paybtn');b.disabled=true;b.textContent='Waiting for approval in your UPI app…';setTimeout(()=>{b.disabled=false;b.textContent='Approve AutoPay';go('done')},1600)};
+$('#paybtn').onclick=()=>{const b=$('#paybtn');b.disabled=true;b.textContent='Waiting for approval in your UPI app…';setTimeout(()=>{b.disabled=false;b.textContent='Pay ₹2 and approve AutoPay';go('done')},1600)};
 const fromHash=()=>{const h=location.hash.slice(1);const i=S.findIndex(s=>s.id===h);if(i!==cur||!fromHash.ran)go(i<0?0:i);fromHash.ran=1};
 window.addEventListener('hashchange',fromHash);fromHash();
 }
