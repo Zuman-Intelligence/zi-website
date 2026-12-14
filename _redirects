@@ -1,0 +1,4 @@
+# Vyabix moved to its own domain
+/vyabix/onboarding/*  https://vyabix.ai/onboarding/:splat  301
+/vyabix/*             https://vyabix.ai/:splat             301
+/vyabix               https://vyabix.ai/                   301
