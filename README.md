@@ -9,6 +9,7 @@ Company website for zumanintelligence.com. Plain HTML and CSS, no build step.
 - `pocketmoney.html`: Pocketmoney, an upcoming pocket money app for young people (linked from the homepage, next to Vyabix)
 - `about.html`: About, story and principles
 - `contact.html`: Contact form (Netlify Forms, emails siva@zumanintelligence.com)
+- Company phone: +91 95970 05557 (contact page, home "Investors and partners" section, and every page footer)
 - `thanks.html`: Shown after the form is submitted
 
 ## Workflow
