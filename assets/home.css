@@ -176,6 +176,7 @@ img { max-width: 100%; }
   margin: 0; max-width: 14em; font-family: var(--sans); font-weight: 600;
   font-size: clamp(44px, 5.6vw, 80px); line-height: 1.02; letter-spacing: -0.03em;
 }
+.page-head .tagline { margin: 16px 0 0; max-width: 22em; font-family: var(--sans); font-weight: 500; font-size: clamp(24px, 2.6vw, 36px); line-height: 1.2; letter-spacing: -0.02em; color: var(--porcelain); }
 .page-head .lede { margin: 28px 0 0; max-width: 34em; font-size: 21px; line-height: 1.6; color: var(--haze); }
 .page-head svg { width: 120px; height: auto; flex: 0 0 auto; }
 
