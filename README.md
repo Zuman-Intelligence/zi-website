@@ -6,7 +6,7 @@ Company website for zumanintelligence.com. Plain HTML and CSS, no build step.
 - `index.html`: Home
 - `products.html`: Products (Vyabix plus upcoming agents)
 - `vyabix/index.html`: Vyabix product website (self-contained page, its own styles and scripts; WhatsApp number is set in `WA_NUMBER` near the bottom)
-- `pocketmoney.html`: Pocketmoney, an upcoming pocket money app for young people (not linked from the main nav yet)
+- `pocketmoney.html`: Pocketmoney, an upcoming pocket money app for young people (linked from the homepage, next to Vyabix)
 - `about.html`: About, story and principles
 - `contact.html`: Contact form (Netlify Forms, emails siva@zumanintelligence.com)
 - `thanks.html`: Shown after the form is submitted
